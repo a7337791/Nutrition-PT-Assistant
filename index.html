@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1f2b">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Nutrition & PT Assistant - أداة المدرب لتحليل InBody وبناء ومتابعة الوجبات.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+  <title>Nutrition PT Assistant</title>
+</head>
+<body data-auth-required="true">
+  <div class="background-glow"></div>
+  <main class="container wide">
+    <header class="header hero">
+      <span class="eyebrow">PT • Nutrition • InBody</span>
+      <h1>Nutrition PT Assistant</h1>
+      <p data-i18n="hero_sub">أداة عملية للمدرب لبناء الأنظمة الغذائية ومتابعة عملاء الـPT بدون ورق وحسابات متكررة.</p>
+    </header>
+
+    <section class="dashboard-grid">
+      <aside class="card clients-panel">
+        <div class="section-head">
+          <h2 data-i18n="clients">العملاء</h2>
+          <button class="secondary-button" id="newClientBtn" type="button" data-i18n="add_client_btn">+ عميل</button>
+        </div>
+        <input id="clientSearch" class="search" type="search" placeholder="ابحث باسم العميل أو الهاتف..." data-i18n-ph="search_ph">
+        <div id="clientsList" class="clients-list"><div class="empty" data-i18n="loading">جاري التحميل...</div></div>
+      </aside>
+
+      <section class="workspace">
+        <div id="noClient" class="card empty-state">
+          <div class="big-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          </div>
+          <h2 data-i18n="pick_client_title">ابدأ باختيار عميل</h2>
+          <p data-i18n="pick_client_text">أضف عميلًا ثم سجل الـInBody وابنِ له خطة غذائية من نفس المكان.</p>
+        </div>
+
+        <div id="clientWorkspace" class="hidden">
+          <section class="card client-header-card">
+            <div>
+              <h2 id="clientName">—</h2>
+              <p id="clientMeta">—</p>
+              <p id="clientSocialLinks" class="client-social"></p>
+            </div>
+            <div class="client-actions">
+              <button class="secondary-button" id="editClientBtn" type="button" data-i18n="edit">تعديل</button>
+              <button class="danger-button" id="deleteClientBtn" type="button" data-i18n="delete">حذف</button>
+            </div>
+          </section>
+
+          <div id="monthBar" class="month-bar" aria-live="polite"></div>
+
+          <nav class="tabs" id="workTabs" role="tablist" aria-label="أقسام العميل" data-i18n-aria="tabs_aria">
+            <button type="button" role="tab" class="tab-btn active" id="tab-summary" data-tab="summary" aria-selected="true" aria-controls="panel-summary" data-i18n="tab_summary">ملخص الشهر</button>
+            <span class="month-dot" data-month-dot hidden></span>
+            <button type="button" role="tab" class="tab-btn" id="tab-progress" data-tab="progress" aria-selected="false" aria-controls="panel-progress" tabindex="-1" data-i18n="tab_progress">InBody وسجل التقدم</button>
+            <button type="button" role="tab" class="tab-btn" id="tab-analysis" data-tab="analysis" aria-selected="false" aria-controls="panel-analysis" tabindex="-1" data-i18n="tab_analysis">INBODY ANALYSIS</button>
+            <span class="month-dot" data-month-dot hidden></span>
+            <button type="button" class="inj-dot" data-injury-dot hidden><span class="inj-count">0</span></button>
+            <button type="button" role="tab" class="tab-btn" id="tab-foodplan" data-tab="foodplan" aria-selected="false" aria-controls="panel-foodplan" tabindex="-1" data-i18n="tab_foodplan">خطة المأكولات</button>
+            <button type="button" class="inj-dot" data-injury-dot hidden><span class="inj-count">0</span></button>
+            <button type="button" role="tab" class="tab-btn" id="tab-weekly" data-tab="weekly" aria-selected="false" aria-controls="panel-weekly" tabindex="-1" data-i18n="tab_weekly">الوجبات الأسبوعية</button>
+            <button type="button" role="tab" class="tab-btn" id="tab-monthly" data-tab="monthly" aria-selected="false" aria-controls="panel-monthly" tabindex="-1" data-i18n="tab_monthly">الوجبات الشهرية</button>
+            <button type="button" role="tab" class="tab-btn" id="tab-training" data-tab="training" aria-selected="false" aria-controls="panel-training" tabindex="-1" data-i18n="tab_training">التدريب</button>
+          </nav>
+
+          <div class="tab-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" data-tab-panel="summary">
+            <section class="card"><div id="monthSummary"></div></section>
+          </div>
+
+          <div class="tab-panel hidden" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" data-tab-panel="analysis">
+            <section class="card">
+              <div class="section-head">
+                <h2 data-i18n="an_title">INBODY ANALYSIS</h2>
+                <div class="head-actions"><button type="button" class="inj-dot" data-injury-dot hidden><span class="inj-count">0</span></button>
+                <button class="secondary-button" id="printAnalysisBtn" type="button" data-i18n="print_btn">🖨 طباعة</button></div>
+              </div>
+              <div id="analysisPanel"></div>
+            </section>
+          </div>
+
+          <div class="tab-panel hidden" id="panel-foodplan" role="tabpanel" aria-labelledby="tab-foodplan" data-tab-panel="foodplan">
+            <section class="card">
+              <div class="section-head"><h2 data-i18n="tab_foodplan">خطة المأكولات</h2>
+                <div class="head-actions"><button type="button" class="inj-dot" data-injury-dot hidden><span class="inj-count">0</span></button>
+                <button class="secondary-button" id="printFoodPlanBtn" type="button" data-print="foodplan" data-i18n="print_btn">🖨 طباعة</button></div></div>
+              <div id="foodPlanPanel"></div>
+            </section>
+          </div>
+
+          <div class="tab-panel hidden" id="panel-weekly" role="tabpanel" aria-labelledby="tab-weekly" data-tab-panel="weekly">
+            <div class="meal-planner" data-planner="weekly"></div>
+          </div>
+
+          <div class="tab-panel hidden" id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" data-tab-panel="monthly">
+            <div class="meal-planner" data-planner="monthly"></div>
+          </div>
+
+          <div class="tab-panel hidden" id="panel-training" role="tabpanel" aria-labelledby="tab-training" data-tab-panel="training">
+            <section class="card">
+              <div class="section-head"><h2 data-i18n="tr_title">خطة التدريب</h2>
+                <button class="secondary-button" id="printTrainingBtn" type="button" data-print="training" data-i18n="print_btn">🖨 طباعة</button></div>
+              <div id="trainingPanel"></div>
+            </section>
+          </div>
+
+          <div class="tab-panel hidden" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" data-tab-panel="progress">
+            <section class="card">
+              <div class="section-head"><h2 data-i18n="progress_title">سجل التقدم</h2><div class="head-actions"><button class="secondary-button" id="printProgressBtn" type="button" data-i18n="print_btn">🖨 طباعة</button><button class="secondary-button" id="newMeasurementBtn" type="button" data-i18n="new_measurement">+ قياس جديد</button></div></div>
+              <div id="progressInsights" class="insights"></div>
+              <div id="progressToolbar" class="progress-toolbar hidden">
+                <span id="progressSelected" class="progress-selected" role="status"></span>
+                <div class="progress-toolbar-actions">
+                  <button class="secondary-button" id="clearSelectionBtn" type="button" data-i18n="clear_selection">إلغاء التحديد</button>
+                  <button class="danger-button" id="deleteSelectedBtn" type="button" data-i18n="delete_selected">حذف المحدد</button>
+                </div>
+              </div>
+              <div id="progressTable" class="table-wrap"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-head">
+                <h2 data-i18n="inbody_title">تحليل الجسم (InBody)</h2>
+                <span class="mode-pill" id="inbodyMode">قياس جديد</span>
+              </div>
+              <p class="hint" data-i18n="inbody_hint">القيم المدخلة مأخوذة من جهاز الـInBody.</p>
+              <form id="inbodyForm" class="form-grid">
+                <input type="hidden" id="inbodyId">
+                <div class="input-group"><label for="age" data-i18n="age">العمر</label><input id="age" type="number" min="1" max="120" required></div>
+                <div class="input-group"><label for="gender" data-i18n="gender">الجنس</label><select id="gender" required><option value="" data-i18n="choose">اختر</option><option value="male" data-i18n="male">ذكر</option><option value="female" data-i18n="female">أنثى</option></select></div>
+                <div class="input-group"><label for="height" data-i18n="height">الطول (سم)</label><input id="height" type="number" min="50" max="250" required></div>
+                <div class="input-group"><label for="weight" data-i18n="weight">الوزن (كجم)</label><input id="weight" type="number" min="20" max="300" step="0.1" required></div>
+                <div class="input-group"><label for="bodyFat" data-i18n="body_fat">دهون الجسم %</label><input id="bodyFat" type="number" min="1" max="70" step="0.1" required></div>
+                <div class="input-group"><label for="muscleMass" data-i18n="muscle_mass">كتلة العضلات (كجم)</label><input id="muscleMass" type="number" min="1" max="150" step="0.1" required></div>
+                <div class="input-group"><label for="bodyWater" data-i18n="body_water">مياه الجسم %</label><input id="bodyWater" type="number" min="1" max="100" step="0.1" required></div>
+                <div class="input-group"><label for="bmr">BMR</label><input id="bmr" type="number" min="500" max="5000" required></div>
+                <div class="input-group"><label for="visceralFat" data-i18n="visceral_fat">الدهون الحشوية (اختياري)</label><input id="visceralFat" type="number" min="1" max="30" step="1"></div>
+                <div class="input-group"><label for="activity" data-i18n="activity">النشاط</label><select id="activity" required><option value="1.2" data-i18n="act_1_2">قليل جدًا</option><option value="1.375" data-i18n="act_1_375">خفيف</option><option value="1.55" data-i18n="act_1_55">متوسط</option><option value="1.725" data-i18n="act_1_725">عالي</option><option value="1.9" data-i18n="act_1_9">عالي جدًا</option></select></div>
+                <div class="input-group"><label for="goal" data-i18n="goal">الهدف</label><select id="goal" required><option value="lose" data-i18n="goal_lose">خسارة الدهون</option><option value="maintain" data-i18n="goal_maintain">المحافظة</option><option value="gain" data-i18n="goal_gain">زيادة الوزن/العضلات</option></select></div>
+                <div class="input-group"><label for="measuredAt" data-i18n="measured_at">تاريخ القياس</label><input id="measuredAt" type="date" required></div>
+                <div class="form-actions full">
+                  <button class="main-button" type="submit" data-i18n="save_inbody">حفظ التحليل وحساب الاحتياجات</button>
+                  <button class="secondary-button" type="button" id="resetInbody" data-i18n="clear">مسح</button>
+                </div>
+              </form>
+              <div id="analysisResult" class="metric-grid hidden"></div>
+              <div id="analysisResultActions" class="result-actions hidden"><button class="secondary-button" id="printInbodyBtn" type="button" data-i18n="print_inbody">🖨 طباعة نتيجة الـInBody</button></div>
+            </section>
+
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="clientDialog" class="dialog">
+    <form method="dialog" id="clientForm" class="card dialog-card">
+      <div class="section-head">
+        <h2 id="clientDialogTitle">إضافة عميل</h2>
+        <button type="button" class="icon-button" id="closeClientDialog" aria-label="إغلاق" data-i18n-aria="close">×</button>
+      </div>
+      <input type="hidden" id="clientId">
+      <div class="input-group"><label for="clientFullName" data-i18n="full_name">الاسم الكامل</label><input id="clientFullName" required></div>
+      <div class="input-group"><label for="clientPhone" data-i18n="phone">الهاتف</label><input id="clientPhone" inputmode="tel"></div>
+      <div class="input-group"><label for="clientGender" data-i18n="gender">الجنس</label><select id="clientGender"><option value="" data-i18n="unspecified">غير محدد</option><option value="male" data-i18n="male">ذكر</option><option value="female" data-i18n="female">أنثى</option></select></div>
+      <div class="input-group"><label for="clientBirthDate" data-i18n="birth_date">تاريخ الميلاد</label><input id="clientBirthDate" type="date"></div>
+      <div class="input-group"><label for="clientNotes" data-i18n="notes_optional">ملاحظات (اختياري)</label><textarea id="clientNotes" rows="3"></textarea></div>
+      <fieldset class="inj-fieldset">
+        <legend data-i18n="social_title">حسابات التواصل الاجتماعي</legend>
+        <p class="hint" data-i18n="acc_social_hint">اختياري — اتركها فارغة إن لم تحتج إليها.</p>
+        <div id="clientSocial"></div>
+      </fieldset>
+      <fieldset class="inj-fieldset">
+        <legend data-i18n="inj_status">هل لدى العميل إصابة؟</legend>
+        <select id="clientInjuryStatus" aria-label="الإصابة">
+          <option value="" data-i18n="inj_status_unset">لم يتم التحديد</option>
+          <option value="no" data-i18n="inj_status_no">لا</option>
+          <option value="yes" data-i18n="inj_status_yes">نعم</option>
+        </select>
+        <p class="hint" data-i18n="inj_status_hint">اختياري — يمكنك ترك الإصابات فارغة وحفظ العميل.</p>
+        <div id="clientInjuries" class="inj-editor hidden"></div>
+      </fieldset>
+      <div class="form-actions">
+        <button type="button" class="secondary-button" id="cancelClient" data-i18n="cancel">إلغاء</button>
+        <button type="submit" class="main-button" data-i18n="save_client">حفظ العميل</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="social.js"></script>
+  <script src="account.js"></script>
+  <script src="guide.js"></script>
+  <script src="monthutil.js"></script>
+  <script src="analysis.js"></script>
+  <script src="foods.js"></script>
+  <script src="script.js"></script>
+  <script src="store.js"></script>
+  <script src="injuries.js"></script>
+  <script src="tabs.js"></script>
+  <script src="months.js"></script>
+  <script src="analysis-ui.js"></script>
+  <script src="foodplan.js"></script>
+  <script src="training.js"></script>
+  <script src="progress.js"></script>
+  <script src="meals.js"></script>
+  <script src="print.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

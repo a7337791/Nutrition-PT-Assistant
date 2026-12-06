@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1f2b">
+  <meta name="description" content="Nutrition PT Assistant — نظام للمدربين لمتابعة عملاء التدريب والتغذية وتحليل InBody. تسجيل دخول المدربين.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/login.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nutrition PT Assistant">
+  <meta property="og:title" content="Nutrition PT Assistant">
+  <meta property="og:description" content="نظام للمدربين لمتابعة عملاء التدريب والتغذية وتحليل InBody.">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/login.html">
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+  <title data-i18n="login_title">دخول المدرب | Nutrition PT Assistant</title>
+</head>
+<body data-login-page="true" class="login-page">
+  <div class="background-glow"></div>
+  <main class="auth-container">
+    <section class="card auth-card">
+      <img src="logo.jpg" class="auth-logo" alt="Nutrition PT Assistant">
+      <span class="eyebrow">Private PT Tool</span>
+      <h1 data-i18n="login_h1">تسجيل دخول المدرب</h1>
+      <p data-i18n="login_sub">هذا النظام مخصص للحسابات التي ينشئها مسؤول النظام.</p>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="email" data-i18n="email">البريد الإلكتروني</label>
+          <input id="email" type="email" autocomplete="username" dir="ltr" required>
+        </div>
+        <div class="input-group">
+          <label for="password" data-i18n="password">كلمة المرور</label>
+          <input id="password" type="password" autocomplete="current-password" dir="ltr" required>
+        </div>
+        <button id="loginBtn" class="main-button" type="submit" data-i18n="login_btn">دخول</button>
+      </form>
+      <div id="loginMessage" class="auth-message" role="alert"></div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

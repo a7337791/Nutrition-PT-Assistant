@@ -1,0 +1,9 @@
+# Replace https://YOUR-DOMAIN.com with the real address of the site before publishing.
+User-agent: *
+Allow: /
+# index.html and admin.html are private: they carry noindex (a Disallow would stop crawlers from seeing it)
+Disallow: /config.js
+Disallow: /supabase/
+Disallow: /schema.sql
+
+Sitemap: https://YOUR-DOMAIN.com/sitemap.xml

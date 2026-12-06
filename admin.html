@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1f2b">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+  <title data-i18n="admin_title">إدارة المدربين | Nutrition PT Assistant</title>
+</head>
+<body data-auth-required="true" data-admin-page="true">
+  <div class="background-glow"></div>
+  <main class="container wide">
+    <header class="header admin-header">
+      <div class="admin-title-row">
+        <div class="admin-title">
+          <span class="eyebrow">Montu Gym • Admin</span>
+          <h1 data-i18n="admin_h1">إدارة المدربين</h1>
+          <p data-i18n="admin_sub">أنشئ حسابات المدربين وتحكم في تفعيلها. هذا النظام لا يدير مدفوعات أو اشتراكات الجيم.</p>
+        </div>
+        <a class="back-to-assistant" href="index.html">
+          <span class="back-arrow" aria-hidden="true">→</span>
+          <span><small data-i18n="back_to">العودة إلى</small>Nutrition PT Assistant</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-head"><h2 data-i18n="add_trainer">إضافة مدرب</h2></div>
+      <form id="createUserForm" class="form-grid">
+        <div class="input-group">
+        <label for="newName" data-i18n="trainer_name">اسم المدرب</label><input id="newName" required></div>
+        <div class="input-group"><label for="newEmail" data-i18n="email_short">البريد</label><input id="newEmail" type="email" dir="ltr" required></div>
+        <div class="input-group"><label for="newPassword" data-i18n="password">كلمة المرور</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" dir="ltr" required></div>
+        <div class="input-group"><label for="newPhone" data-i18n="phone_optional">الهاتف (اختياري)</label><input id="newPhone" type="tel" inputmode="tel" dir="ltr" maxlength="30"></div>
+        <div class="form-actions"><button class="main-button" id="createUserBtn" type="submit" data-i18n="create_account">إنشاء الحساب</button></div>
+      </form>
+      <div id="adminMessage" class="auth-message" role="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 data-i18n="trainers">المدربون</h2>
+        <button class="secondary-button" id="refreshUsers" type="button" data-i18n="refresh">↻ تحديث</button>
+      </div>
+      <div id="usersLoading" class="hint">جاري التحميل...</div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th data-i18n="th_name">الاسم</th><th data-i18n="th_email">البريد</th><th data-i18n="th_role">الدور</th><th data-i18n="th_status">الحالة</th><th data-i18n="th_created">الإنشاء</th><th data-i18n="th_action">إجراء</th></tr></thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="trainerEditDialog" class="dialog">
+    <form id="trainerEditForm" class="card dialog-card" novalidate>
+      <div class="section-head"><h2 data-i18n="edit_trainer">تعديل المدرب</h2>
+        <button type="button" class="icon-button" data-close-dialog aria-label="إغلاق" data-i18n-aria="close">×</button></div>
+      <input type="hidden" id="editTrainerId">
+      <div class="input-group"><label for="editTrainerName" data-i18n="trainer_name">اسم المدرب</label><input id="editTrainerName" maxlength="80" required></div>
+      <div class="input-group"><label for="editTrainerPhone" data-i18n="phone_optional">الهاتف (اختياري)</label><input id="editTrainerPhone" type="tel" inputmode="tel" dir="ltr" maxlength="30"></div>
+      <label class="check-row"><input type="checkbox" id="editTrainerActive"> <span data-i18n="trainer_active_label">الحساب مفعّل</span></label>
+      <h3 class="dialog-sub" data-i18n="social_title">حسابات التواصل الاجتماعي</h3>
+      <div id="editTrainerSocial"></div>
+      <div id="editTrainerMsg" class="auth-message" role="status"></div>
+      <div class="form-actions">
+        <button type="button" class="secondary-button" data-close-dialog data-i18n="cancel">إلغاء</button>
+        <button type="submit" class="main-button" id="editTrainerSave" data-i18n="save">حفظ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="trainerPasswordDialog" class="dialog">
+    <form id="trainerPasswordForm" class="card dialog-card" novalidate>
+      <div class="section-head"><h2 data-i18n="set_password_title">تعيين كلمة مرور جديدة</h2>
+        <button type="button" class="icon-button" data-close-dialog aria-label="إغلاق" data-i18n-aria="close">×</button></div>
+      <input type="hidden" id="pwTrainerId">
+      <p class="hint" id="pwTrainerName"></p>
+      <p class="notice" data-i18n="set_password_note">لا يمكن عرض كلمة المرور الحالية لأي مستخدم. اكتب كلمة مرور جديدة وسلّمها للمدرب، ويفضّل أن يغيّرها من الإعدادات بعد الدخول.</p>
+      <div class="input-group"><label for="pwNew" data-i18n="new_password">كلمة المرور الجديدة</label><input id="pwNew" type="password" minlength="8" maxlength="72" autocomplete="new-password" dir="ltr" required></div>
+      <div class="input-group"><label for="pwConfirm" data-i18n="confirm_password">تأكيد كلمة المرور</label><input id="pwConfirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" dir="ltr" required></div>
+      <div id="pwMsg" class="auth-message" role="status"></div>
+      <div class="form-actions">
+        <button type="button" class="secondary-button" data-close-dialog data-i18n="cancel">إلغاء</button>
+        <button type="submit" class="main-button" id="pwSave" data-i18n="set_password_btn">تعيين كلمة المرور</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="social.js"></script>
+  <script src="account.js"></script>
+  <script src="guide.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
