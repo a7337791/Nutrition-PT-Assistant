@@ -1,4 +1,4 @@
-const CACHE = 'nutrition-pt-v10';
+const CACHE = 'nutrition-pt-v9';
 
 const ASSETS = [
   './',
@@ -25,8 +25,6 @@ const ASSETS = [
   './foodplan.js',
   './training.js',
   './analysis.js',
-  './guest-analyzer.js',
-  './guest-analyzer.css',
   './analysis-ui.js',
   './foods.js',
   './print.js',
