@@ -35,7 +35,9 @@
     window.sb = null;
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (!flag('loginPage')) {
+      if (flag('guestAllowed')) {
+        window.dispatchEvent(new CustomEvent('guest:ready'));
+      } else if (!flag('loginPage')) {
         location.replace('login.html');
       }
     });
@@ -174,7 +176,11 @@
     }
 
     if (!session) {
-      goLogin();
+      if (flag('guestAllowed')) {
+        window.dispatchEvent(new CustomEvent('guest:ready'));
+      } else {
+        goLogin();
+      }
       return;
     }
 
@@ -218,7 +224,16 @@
 
   // Leaving one tab signed-out should sign out the others too.
   client.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT' && !flag('loginPage')) goLogin();
+    if (event === 'SIGNED_OUT' && !flag('loginPage')) {
+      if (flag('guestAllowed')) {
+        window.currentSession = null;
+        window.currentProfile = null;
+        document.getElementById('appUserBar')?.remove();
+        window.dispatchEvent(new CustomEvent('guest:ready'));
+      } else {
+        goLogin();
+      }
+    }
   });
 
   // Language switch: rebuild the top bar in the new language.
