@@ -181,7 +181,7 @@ async function createTrainer(event) {
 
   const fullName = document.getElementById('newName')?.value.trim();
   const email = document.getElementById('newEmail')?.value.trim();
-  const password = document.getElementById('newPassword')?.value || '';
+
 
   if (!fullName || !email) {
     msg(t('err_name_email_req'), true);
