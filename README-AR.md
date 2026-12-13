@@ -1,3 +1,8 @@
+# v5 — بدون صفحة تسجيل دخول
+- تم حذف login.html وadmin.html؛ التطبيق يفتح مباشرة وكل البيانات تحت حساب المالك `APP_OWNER_ID` في config.js.
+- لازم تطبيق `supabase/migrations/v5_no_login_open_access.sql` على قاعدة البيانات، وده بيخلّي أي شخص معاه الرابط يقدر يقرأ ويعدّل بيانات العملاء.
+- الاستعادة: احذف سياسات `*_anon_all` و`foods_anon_select`.
+
 # Nutrition PT Assistant — الإصدار 3 (INBODY ANALYSIS + الأطعمة + الأكلات المخصصة + الطباعة)
 
 ## ⚠️ خطوة إلزامية قبل التشغيل

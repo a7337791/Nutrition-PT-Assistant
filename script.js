@@ -146,7 +146,7 @@ async function withBusy(button, label, task) {
 // (enforced by RLS); for anyone else the parameter is ignored.
 function viewedTrainerId() {
   const id = new URLSearchParams(location.search).get('trainer');
-  return id && /^[0-9a-f-]{36}$/i.test(id) && window.currentProfile?.role === 'admin' ? id : null;
+  return id && /^[0-9a-f-]{36}$/i.test(id) && false ? id : null;
 }
 
 function showTrainerBanner() {

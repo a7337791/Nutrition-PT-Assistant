@@ -1,15 +1,11 @@
-const CACHE = 'nutrition-pt-v9';
+const CACHE = 'nutrition-pt-v10';
 
 const ASSETS = [
   './',
   './index.html',
-  './login.html',
-  './admin.html',
   './style.css',
   './script.js',
   './auth.js',
-  './login.js',
-  './admin.js',
   './config.js',
   './settings.js',
   './tabs.js',

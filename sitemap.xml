@@ -1,9 +1,3 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Only the public login page is listed. The app (index.html) and the admin panel (admin.html) are private and noindex. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://YOUR-DOMAIN.com/login.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-</urlset>
+<!-- No public pages: the app is private and noindex. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>
