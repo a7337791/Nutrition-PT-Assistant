@@ -45,6 +45,12 @@
       add_client_btn: '+ عميل',
       search_ph: 'ابحث باسم العميل أو الهاتف...',
       pick_client_title: 'ابدأ باختيار عميل',
+      step1_t: 'أضف عميلًا',
+      step1_p: 'الاسم والهاتف والهدف من زر «+ عميل».',
+      step2_t: 'سجّل الـInBody',
+      step2_p: 'أدخل القياسات ليحسب التطبيق احتياجه.',
+      step3_t: 'ابنِ الخطة',
+      step3_p: 'وجبات وتمارين ومتابعة شهرية في مكان واحد.',
       pick_client_text: 'أضف عميلًا ثم سجل الـInBody وابنِ له خطة غذائية من نفس المكان.',
       inbody_title: 'تحليل الجسم (InBody)',
       inbody_hint: 'القيم المدخلة مأخوذة من جهاز الـInBody.',
@@ -343,6 +349,12 @@
       add_client_btn: '+ Client',
       search_ph: 'Search by client name or phone...',
       pick_client_title: 'Start by selecting a client',
+      step1_t: 'Add a client',
+      step1_p: 'Name, phone and goal from the "+ Client" button.',
+      step2_t: 'Record the InBody',
+      step2_p: 'Enter the measurements and the app works out their needs.',
+      step3_t: 'Build the plan',
+      step3_p: 'Meals, training and monthly follow-up in one place.',
       pick_client_text: 'Add a client, record their InBody, and build a meal plan from the same place.',
       inbody_title: 'Body analysis (InBody)',
       inbody_hint: 'Values are taken from the InBody device.',
@@ -626,7 +638,7 @@
   if (LANGS.indexOf(lang) === -1) lang = 'ar';
 
   var theme = read(KEY_THEME);
-  if (THEMES.indexOf(theme) === -1) theme = 'light';
+  if (THEMES.indexOf(theme) === -1) theme = 'dark';
 
   /* ---------- translation ---------- */
 

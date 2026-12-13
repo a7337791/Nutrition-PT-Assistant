@@ -50,8 +50,8 @@
     bar.className = 'app-user-bar';
     bar.innerHTML = `
       <a class="app-brand" href="index.html">
-        <img src="logo.jpg" alt="" onerror="this.remove()">
-        <span>Nutrition PT Assistant</span>
+        <img src="assets/brand/logo-mark.png" alt="" width="44" height="44" onerror="this.remove()">
+        <span><b>PT</b> Assistant</span>
       </a>
       <div class="app-bar-end">
         <nav>
