@@ -1,4 +1,4 @@
-const CACHE = 'nutrition-pt-v10';
+const CACHE = 'nutrition-pt-v11';
 
 const ASSETS = [
   './',
@@ -27,7 +27,10 @@ const ASSETS = [
   './manifest.json',
   './logo.jpg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './guest-analyzer.css',
+  './assets/brand/logo-mark.png',
+  './assets/brand/logo-full.png'
 ];
 
 self.addEventListener('install', event => {
