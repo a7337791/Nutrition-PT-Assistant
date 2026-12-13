@@ -1,28 +1,30 @@
+/* Public guest InBody analyzer — mapped to the app's design tokens (light + dark) */
+#guestAnalyzerApp{--card:var(--surface);--border:var(--line);--accent:var(--primary)}
 
 /* Public guest InBody analyzer — isolated from coach/client workspace */
-#guestAnalyzerApp{position:relative;z-index:2;width:min(920px,calc(100% - 28px));margin:32px auto 64px;color:var(--text,#f4f4f5);direction:rtl}
+#guestAnalyzerApp{position:relative;z-index:2;width:min(920px,calc(100% - 28px));margin:32px auto 64px;color:var(--text);direction:rtl}
 #guestAnalyzerApp *{box-sizing:border-box}
 #guestAnalyzerApp .ga-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
 #guestAnalyzerApp .ga-brand{font-weight:800;font-size:clamp(20px,4vw,30px);letter-spacing:-.5px}
 #guestAnalyzerApp .ga-sub{color:var(--muted,#9ca3af);margin:7px 0 0;line-height:1.8}
-#guestAnalyzerApp .ga-login{color:inherit;text-decoration:none;border:1px solid var(--border,rgba(255,255,255,.16));padding:10px 15px;border-radius:12px;white-space:nowrap}
-#guestAnalyzerApp .ga-card{background:var(--card,rgba(20,20,24,.92));border:1px solid var(--border,rgba(255,255,255,.1));border-radius:20px;padding:clamp(16px,3vw,26px);margin:16px 0;box-shadow:0 16px 50px rgba(0,0,0,.12)}
+#guestAnalyzerApp .ga-login{color:inherit;text-decoration:none;border:1px solid var(--border,var(--line-strong));padding:10px 15px;border-radius:12px;white-space:nowrap}
+#guestAnalyzerApp .ga-card{background:var(--card,var(--surface));border:1px solid var(--border,var(--line));border-radius:20px;padding:clamp(16px,3vw,26px);margin:16px 0;box-shadow:0 16px 50px rgba(0,0,0,.12)}
 #guestAnalyzerApp h2{font-size:20px;margin:0 0 8px}
 #guestAnalyzerApp .ga-note{color:var(--muted,#9ca3af);font-size:13px;line-height:1.8;margin:0 0 18px}
 #guestAnalyzerApp .ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #guestAnalyzerApp label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted,#b4b4bd)}
-#guestAnalyzerApp input,#guestAnalyzerApp select{width:100%;min-width:0;padding:12px 13px;border-radius:11px;border:1px solid var(--border,rgba(255,255,255,.16));background:var(--input,rgba(255,255,255,.06));color:var(--text,#f4f4f5);font:inherit;outline:none}
-#guestAnalyzerApp select option{color:#111}
-#guestAnalyzerApp input:focus,#guestAnalyzerApp select:focus{border-color:var(--accent,#d6ad55)}
+#guestAnalyzerApp input,#guestAnalyzerApp select{width:100%;min-width:0;padding:12px 13px;border-radius:11px;border:1px solid var(--border,var(--line-strong));background:var(--input,rgba(255,255,255,.06));color:var(--text);font:inherit;outline:none}
+#guestAnalyzerApp select option{color:var(--text);background:var(--surface)}
+#guestAnalyzerApp input:focus,#guestAnalyzerApp select:focus{border-color:var(--accent,var(--primary))}
 #guestAnalyzerApp .ga-actions{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
-#guestAnalyzerApp .ga-primary{border:0;border-radius:12px;padding:13px 22px;background:var(--accent,#d6ad55);color:#17130b;font-weight:800;font:inherit;cursor:pointer}
-#guestAnalyzerApp .ga-clear{border:1px solid var(--border,rgba(255,255,255,.16));border-radius:12px;padding:12px 18px;background:transparent;color:inherit;font:inherit;cursor:pointer}
-#guestAnalyzerApp .ga-error{color:#ff8888;font-size:13px;min-height:20px}
+#guestAnalyzerApp .ga-primary{border:0;border-radius:12px;padding:13px 22px;background:var(--accent,var(--primary));color:var(--on-primary);font-weight:800;font:inherit;cursor:pointer}
+#guestAnalyzerApp .ga-clear{border:1px solid var(--border,var(--line-strong));border-radius:12px;padding:12px 18px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#guestAnalyzerApp .ga-error{color:var(--danger);font-size:13px;min-height:20px}
 #guestAnalyzerApp .ga-results[hidden]{display:none}
 #guestAnalyzerApp .ga-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-#guestAnalyzerApp .ga-status{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px}
+#guestAnalyzerApp .ga-status{padding:7px 12px;border-radius:999px;background:var(--surface-3);font-size:13px}
 #guestAnalyzerApp .ga-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#guestAnalyzerApp .ga-metric{padding:15px;border:1px solid var(--border,rgba(255,255,255,.1));border-radius:14px;min-width:0}
+#guestAnalyzerApp .ga-metric{padding:15px;border:1px solid var(--border,var(--line));border-radius:14px;min-width:0}
 #guestAnalyzerApp .ga-metric small{display:block;color:var(--muted,#a1a1aa);font-size:12px}
 #guestAnalyzerApp .ga-metric strong{display:block;font-size:24px;margin:7px 0 2px}
 #guestAnalyzerApp .ga-metric em{display:block;color:var(--muted,#a1a1aa);font-style:normal;font-size:12px;line-height:1.6}
